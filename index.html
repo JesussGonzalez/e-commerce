@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="sass/main.css">
+    <title>Mi E-commerce | Estructura Base</title>
+</head>
+<body>
+    <header>
+        <h1>MiTienda.com</h1>
+        <button id="menu-toggle" class="menu-burguer">&#9776;</button>
+        <nav id="nav-menu">
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#categorias">Categorías</a></li>
+                <li><a href="#ofertas">Ofertas</a></li>
+                <li><a id="contador-carrito" href="#carrito">Carrito (0)</a></li>
+            </ul>
+        </nav>
+        <div class="buscador">
+            <input type="text" id="input-busqueda" placeholder="Buscar productos...">
+            <button>Buscar</button>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero">
+            <h2>¡Nuevas Tendencias 2026!</h2>
+            <p>Descubre lo último en tecnología y moda.</p>
+            <button>Comprar Ahora</button>
+        </section>
+
+        <section id="productos">
+            <h2>Productos Destacados</h2>
+            
+            <div class="contenedor-productos" style="display: flex; gap: 20px;">
+                <article class="producto">
+                    <img src="img/camara.png" alt="Cámara Reflex">
+                    <h3 class="nombre-p">Cámara Reflex X-200</h3>
+                    <p class="precio"><strong>$450.00</strong></p>
+                    <button class="btn-agregar" data-nombre="Cámara Reflex X-200" data-imagen="img/camara.png" data-precio="450">Añadir al carrito
+                    </button>
+                </article>
+
+                <article class="producto">
+                    <img src="img/auriculares bluetooth.png" alt="auriculares bluetooth">
+                    <h3 class="nombre-p">Auriculares Bluetooth</h3>
+                    <p class="precio"><strong>$89.99</strong></p>
+                    <button class="btn-agregar" data-nombre="auriculares bluetooth" data-imagen="img/auriculares bluetooth.png" data-precio="89.99">Añadir al carrito</button>
+                </article>
+                <div id="sin-resultados" style="display: none; text-align: center; padding: 50px;">
+                    <p style="font-size: 1.5rem; color: #777;">☹️ No encontramos lo que buscas...</p>
+                    <button onclick="limpiarBusqueda()" style="background: #3498db; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin-top: 10px;">
+                    Ver todos los productos
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <section id="resumen-carrito" style="padding: 40px 5%; background: #eee;">
+        <h2>Tu Carrito de Compras</h2>
+        <div id="lista-carrito" style="background: white; padding: 20px; border-radius: 10px; margin-top: 20px;">
+            <p>Tu carrito está vacío.</p>
+        </div>
+        <div style="margin-top: 20px; text-align: right;">
+            <h3>Total: $<span id="precio-total">0</span></h3>
+            <button id="btn-vaciar" style="background: #e74c3c; color: white; border: none; padding: 10px; cursor: pointer; border-radius: 5px;">Vaciar Carrito</button>
+            <button id="btn-finalizar" style="background: #27ae60; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 5px; font-weight: bold;">Finalizar Pedido</button>
+        </div>
+    </section>
+    <button id="btn-finalizar" style="background: #25d366; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 5px; font-weight: bold;">
+    Enviar pedido por WhatsApp 📱
+    </button>
+
+    <footer>
+        <section class="info-contacto">
+            <h4>Contacto</h4>
+            <p>Email: ayuda@mitienda.com</p>
+            <p>Tel: +123 456 789</p>
+        </section>
+        
+        <section class="links-legales">
+            <ul>
+                <li><a href="#">Términos y Condiciones</a></li>
+                <li><a href="#">Política de Devoluciones</a></li>
+            </ul>
+        </section>
+        <p>&copy; 2026 MiTienda S.A. Todos los derechos reservados.</p>
+    </footer>
+    <script src="js/main.js"></script>
+    <div id="toast">¡Producto añadido al carrito! ✅</div>
+
+</body>
+</html>

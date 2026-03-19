@@ -1,0 +1,46 @@
+/* Animación del badge */
+.badge-animacion {
+    animation: salto 0.3s ease-in-out;
+    background-color: #e74c3c !important; /* Color rojo llamativo mientras salta */
+    display: inline-block;
+}
+
+@keyframes salto {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.5); }
+    100% { transform: scale(1); }
+}
+#toast {
+    visibility: hidden;
+    min-width: 250px;
+    background-color: #27ae60; /* Verde éxito */
+    color: #fff;
+    text-align: center;
+    border-radius: 8px;
+    padding: 16px;
+    position: fixed;
+    z-index: 10000;
+    right: 20px;
+    top: 20px;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    &.mostrar{
+        visibility: visible;
+        animation: fadein 0.5s, fadeout 0.5s 2.5s;
+    }
+    &.eliminar{
+        /* Color rojo para cuando se elimina un producto */
+       background-color: #e74c3c; /* Rojo intenso */
+    }
+}
+
+
+@keyframes fadein {
+    from { top: 0; opacity: 0; }
+    to { top: 20px; opacity: 1; }
+}
+
+@keyframes fadeout {
+    from { top: 20px; opacity: 1; }
+    to { top: 0; opacity: 0; }
+}

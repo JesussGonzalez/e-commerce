@@ -1,0 +1,81 @@
+@media (max-width: 768px) {
+    header {
+        flex-wrap: wrap; /* Permite que el buscador baje a la siguiente línea */
+
+        .menu-burguer {
+            display: block !important; /* Aparecen las rayitas */
+            order: 2;
+        }
+
+        h1 {
+            order: 1;
+        }
+
+        .buscador {
+            order: 3;
+            width: 100%;
+            margin-top: 10px;
+            
+            #input-busqueda {
+                width: 100% !important; /* Buscador a lo ancho en móvil */
+            }
+        }
+
+        /* EL MENÚ DESPLEGABLE */
+        nav {
+            display: none; /* Oculto por defecto */
+            position: absolute;
+            top: 100%; /* Justo debajo del header */
+            left: 0;
+            width: 100%;
+            background-color: #ffffff;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+
+            &.active {
+                display: block !important; /* SE MUESTRA AL DAR CLIC */
+            }
+
+            ul {
+                flex-direction: column; /* Links uno abajo del otro */
+                padding: 20px;
+                gap: 15px;
+                
+                li {
+                    border-bottom: 1px solid #f0f0f0;
+                    padding-bottom: 10px;
+                }
+            }
+        }
+    }
+    .contenedor-productos {
+        /* Mostramos 2 productos por fila en lugar de 1 o 4 */
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 10px;
+        padding: 10px;
+        .producto {
+            padding: 10px;
+            h3 {
+                font-size: 0.9rem; /* Texto más pequeño para que no se corte */
+            }
+        }
+        .precio {
+            font-size: 1.1rem;
+        }
+    }
+    #resumen-carrito {
+        padding: 20px 5%;
+        #lista-carrito div {
+            flex-direction: column; /* Nombre arriba, precio/botón abajo */
+            align-items: flex-start;
+            gap: 5px;
+        }
+    }
+}    
+
+/* Ajuste extra para celulares muy pequeños (menos de 400px) */
+@media (max-width: 400px) {
+    .contenedor-productos {
+        grid-template-columns: 1fr; /* 1 producto por fila para que se vea grande */
+    }
+}
